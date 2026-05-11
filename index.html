@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthik Kothagattu — Graduate Software Engineer</title>
+<meta name="description" content="Graduate Software Engineer and Security Specialist based in Melbourne, Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0e14;--bg2:#0f1419;--bg3:#141b24;--green:#00ff88;--cyan:#00d4ff;--amber:#ffb300;--text:#c8d3e0;--text2:#7a8899;--text3:#3d4f63;--border:#1e2d3d;}
+html{scroll-behavior:smooth;}
+body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;}
+.site{max-width:880px;margin:0 auto;padding:0 1.5rem 4rem;}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100;}
+.topbar-left{display:flex;align-items:center;gap:.75rem;}
+.dots{display:flex;gap:6px;}
+.dot{width:10px;height:10px;border-radius:50%;}
+.dot.r{background:#ff5f57;}.dot.y{background:#ffbd2e;}.dot.g{background:#27c93f;}
+.topbar-title{font-size:.72rem;color:var(--text2);}
+.topbar-nav{display:flex;gap:1.5rem;}
+.topbar-nav a{font-size:.7rem;color:var(--text2);text-decoration:none;transition:color .2s;}
+.topbar-nav a:hover{color:var(--green);}
+.terminal-hero{border:1px solid var(--border);border-top:none;background:var(--bg2);padding:2.5rem 2rem 2rem;margin-bottom:2rem;}
+.term-line{font-size:.78rem;color:var(--text2);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;}
+.prompt{color:var(--green);}.cmd{color:var(--cyan);}
+.cursor{display:inline-block;width:9px;height:15px;background:var(--green);animation:cur 1s infinite;vertical-align:middle;margin-left:2px;}
+@keyframes cur{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-name{font-family:'Space Grotesk',sans-serif;font-size:3.4rem;font-weight:700;color:#fff;letter-spacing:-.03em;line-height:1;margin:1rem 0 .5rem;}
+.hero-name .accent{color:var(--green);}
+.hero-role{font-size:.8rem;color:var(--amber);margin-bottom:1.25rem;letter-spacing:.05em;}
+.hero-desc{font-size:.8rem;color:var(--text);max-width:540px;line-height:1.8;margin-bottom:1.5rem;}
+.hero-desc .hl{color:var(--cyan);}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;}
+.btn{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:.6rem 1.2rem;cursor:pointer;transition:all .15s;text-decoration:none;display:inline-block;}
+.btn-green{background:var(--green);color:#0a0e14;font-weight:700;border:none;}
+.btn-green:hover{background:#00cc6e;}
+.btn-outline{background:transparent;color:var(--green);border:1px solid var(--green);}
+.btn-outline:hover{background:rgba(0,255,136,.08);}
+.status-row{display:flex;gap:1.5rem;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+.status-item{display:flex;align-items:center;gap:.5rem;font-size:.7rem;color:var(--text2);}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pu 1.5s infinite;flex-shrink:0;}
+@keyframes pu{0%,100%{opacity:1;}50%{opacity:.2;}}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;}
+.stat{background:var(--bg2);padding:1.1rem 1rem;text-align:center;}
+.stat-n{font-size:1.6rem;font-weight:700;color:var(--green);font-family:'Space Grotesk',sans-serif;line-height:1;}
+.stat-l{font-size:.62rem;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+.section-wrap{margin-bottom:2.5rem;}
+.section-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.sec-num{color:var(--green);font-size:.7rem;}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#fff;}
+.sec-line{flex:1;height:1px;background:var(--border);}
+.exp-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);}
+.exp-item{background:var(--bg2);padding:1.25rem 1.5rem;display:grid;grid-template-columns:1fr auto;gap:1rem;transition:background .15s;}
+.exp-item:hover{background:var(--bg3);}
+.exp-badge{display:inline-block;font-size:.6rem;padding:.15rem .5rem;background:rgba(0,255,136,.1);color:var(--green);border:1px solid rgba(0,255,136,.3);margin-bottom:.4rem;}
+.exp-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem;}
+.exp-arrow{color:var(--green);font-size:.8rem;}
+.exp-role{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;color:#fff;}
+.exp-co{font-size:.73rem;color:var(--cyan);margin-bottom:.35rem;}
+.exp-desc{font-size:.72rem;color:var(--text2);line-height:1.65;margin-bottom:.5rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;}
+.tag{font-size:.62rem;padding:.15rem .5rem;border:1px solid var(--border);color:var(--text2);}
+.tag.g{border-color:rgba(0,255,136,.3);color:var(--green);}
+.tag.c{border-color:rgba(0,212,255,.3);color:var(--cyan);}
+.exp-date{font-size:.65rem;color:var(--text3);white-space:nowrap;text-align:right;padding-top:4px;line-height:1.8;}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.skill-block{background:var(--bg2);padding:1.25rem;}
+.skill-head{font-size:.65rem;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;}
+.skill-head::before{content:'// ';color:var(--text3);}
+.tags-wrap{display:flex;flex-wrap:wrap;gap:.35rem;}
+.stag{font-size:.68rem;padding:.25rem .55rem;background:var(--bg3);color:var(--text);border:1px solid var(--border);}
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1px;}
+.edu-card{background:var(--bg2);padding:1.5rem;position:relative;}
+.edu-card::after{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:var(--green);}
+.edu-card.amber::after{background:var(--amber);}
+.edu-deg{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
+.edu-uni{font-size:.72rem;color:var(--cyan);margin-bottom:.4rem;}
+.edu-yr{font-size:.65rem;color:var(--text3);margin-bottom:.4rem;}
+.edu-note{font-size:.68rem;color:var(--text2);line-height:1.5;}
+.cert-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);}
+.cert-item{background:var(--bg2);padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .15s;}
+.cert-item:hover{background:var(--bg3);}
+.cert-name{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:500;color:#fff;}
+.cert-sub{font-size:.65rem;color:var(--text2);margin-top:.15rem;}
+.cert-ok{font-size:.62rem;padding:.2rem .6rem;background:rgba(0,255,136,.08);color:var(--green);border:1px solid rgba(0,255,136,.25);white-space:nowrap;flex-shrink:0;}
+.contact-block{background:var(--bg2);border:1px solid var(--border);padding:2rem;}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.contact-txt h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:.3rem;}
+.contact-txt p{font-size:.72rem;color:var(--text2);}
+.contact-links{display:flex;gap:.6rem;flex-wrap:wrap;}
+.clink{font-size:.7rem;padding:.5rem 1rem;background:transparent;color:var(--cyan);border:1px solid rgba(0,212,255,.3);text-decoration:none;transition:all .15s;}
+.clink:hover{background:rgba(0,212,255,.08);}
+footer{text-align:center;padding-top:1.5rem;font-size:.65rem;color:var(--text3);border-top:1px solid var(--border);margin-top:1rem;}
+footer span{color:var(--green);}
+@media(max-width:600px){
+  .hero-name{font-size:2.2rem;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .skills-grid,.edu-grid{grid-template-columns:1fr;}
+  .topbar-nav{display:none;}
+  .exp-item{grid-template-columns:1fr;}
+  .exp-date{text-align:left;}
+}
+</style>
+</head>
+<body>
+<div class="site">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <span class="topbar-title">karthik@portfolio:~$</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="#exp">./experience</a>
+      <a href="#skills">./skills</a>
+      <a href="#edu">./education</a>
+      <a href="#contact">./contact</a>
+    </nav>
+  </div>
+
+  <div class="terminal-hero">
+    <div class="term-line"><span class="prompt">~$</span>&nbsp;<span class="cmd">whoami</span><span class="cursor"></span></div>
+    <div class="hero-name">Karthik<br><span class="accent">Kothagattu</span></div>
+    <div class="hero-role">// Graduate Software Engineer &amp; Security Specialist</div>
+    <p class="hero-desc">I build <span class="hl">secure, production-grade software</span> and protect the systems behind it. Currently at <span class="hl">Musical Moon Australia</span> securing a live microservices platform. Master of Cyber Security candidate at <span class="hl">RMIT University</span>, Melbourne.</p>
+    <div class="hero-btns">
+      <a class="btn btn-green" href="mailto:kothagattukarthik24@gmail.com">$ get --in-touch</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/karthik-kothagattu-013136205" target="_blank">$ view --linkedin</a>
+    </div>
+    <div class="status-row">
+      <div class="status-item"><div class="pulse"></div>Available for grad roles</div>
+      <div class="status-item"><span style="color:var(--green)">&#9670;</span>&nbsp;Melbourne, VIC</div>
+      <div class="status-item"><span style="color:var(--amber)">&#9670;</span>&nbsp;Open to remote</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n">2+</div><div class="stat-l">yrs experience</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">roles held</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">certifications</div></div>
+    <div class="stat"><div class="stat-n">40%</div><div class="stat-l">incident reduction</div></div>
+  </div>
+
+  <section class="section-wrap" id="exp">
+    <div class="section-head"><span class="sec-num">01</span><div class="sec-line"></div><span class="sec-title">experience.log</span></div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div>
+          <div class="exp-badge">ACTIVE</div>
+          <div class="exp-top"><span class="exp-arrow">&#9658;</span><span class="exp-role">Software Engineering &amp; Security Intern</span></div>
+          <div class="exp-co">Musical Moon Australia &middot; Melbourne, VIC</div>
+          <div class="exp-desc">Securing a live Next.js/Node.js microservices platform. Implemented JWT/OAuth2 auth across 5+ services, Docker hardening, Secure SDLC practices. Reduced auth-related tickets by 30%.</div>
+          <div class="tags"><span class="tag g">Active</span><span class="tag c">Next.js</span><span class="tag c">Node.js</span><span class="tag">Docker</span><span class="tag">OAuth2</span><span class="tag">CI/CD</span></div>
+        </div>
+        <div class="exp-date">Mar 2026<br>Jul 2026</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-top"><span class="exp-arrow">&#9658;</span><span class="exp-role">Cyber Security Intern</span></div>
+          <div class="exp-co">IIFA Australia &middot; Melbourne, VIC</div>
+          <div class="exp-desc">Vulnerability assessments across 3 web apps &amp; APIs using Burp Suite, OWASP ZAP, Nmap. ISO 27001 + Essential Eight. Reduced access-related incidents by 40%.</div>
+          <div class="tags"><span class="tag c">Burp Suite</span><span class="tag c">Nmap</span><span class="tag">SIEM</span><span class="tag">ISO 27001</span><span class="tag">CVSS 3.1</span></div>
+        </div>
+        <div class="exp-date">Jan 2025<br>Jun 2025</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-top"><span class="exp-arrow">&#9658;</span><span class="exp-role">Software Developer</span></div>
+          <div class="exp-co">Divigo &middot; India</div>
+          <div class="exp-desc">Built &amp; deployed 2 Android apps to Google Play — thousands of active users, sub-2% crash rate. Full SDLC from wireframe to Play Store release. AES-256 encryption.</div>
+          <div class="tags"><span class="tag c">Java</span><span class="tag c">Android</span><span class="tag">Firebase</span><span class="tag">Play Store</span><span class="tag">AES-256</span></div>
+        </div>
+        <div class="exp-date">Apr 2023<br>Jan 2024</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-top"><span class="exp-arrow">&#9658;</span><span class="exp-role">Technical Trainee</span></div>
+          <div class="exp-co">Svaas Wellness &middot; India</div>
+          <div class="exp-desc">Health &amp; wellness Android app — WCAG accessible UI, 4.2&#9733; Play Store rating. MFA + AES-256 encryption for health data compliance. Reduced onboarding time by 2 weeks.</div>
+          <div class="tags"><span class="tag c">Java</span><span class="tag">WCAG</span><span class="tag">MFA</span><span class="tag">AES-256</span></div>
+        </div>
+        <div class="exp-date">Aug 2022<br>Feb 2023</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap" id="skills">
+    <div class="section-head"><span class="sec-num">02</span><div class="sec-line"></div><span class="sec-title">skills.config</span></div>
+    <div class="skills-grid">
+      <div class="skill-block"><div class="skill-head">Languages</div><div class="tags-wrap"><span class="stag">Java</span><span class="stag">Python</span><span class="stag">JavaScript</span><span class="stag">TypeScript</span><span class="stag">C</span><span class="stag">C++</span><span class="stag">Bash</span></div></div>
+      <div class="skill-block"><div class="skill-head">Web &amp; Mobile</div><div class="tags-wrap"><span class="stag">Next.js</span><span class="stag">Node.js</span><span class="stag">REST APIs</span><span class="stag">Android</span><span class="stag">Firebase</span><span class="stag">React</span></div></div>
+      <div class="skill-block"><div class="skill-head">Security tools</div><div class="tags-wrap"><span class="stag">Burp Suite</span><span class="stag">Metasploit</span><span class="stag">Wireshark</span><span class="stag">Nmap</span><span class="stag">OWASP ZAP</span><span class="stag">Sentinel</span></div></div>
+      <div class="skill-block"><div class="skill-head">Cloud &amp; DevOps</div><div class="tags-wrap"><span class="stag">Docker</span><span class="stag">Git/GitHub</span><span class="stag">CI/CD</span><span class="stag">Linux</span><span class="stag">Azure</span><span class="stag">AWS</span></div></div>
+    </div>
+  </section>
+
+  <section class="section-wrap" id="edu">
+    <div class="section-head"><span class="sec-num">03</span><div class="sec-line"></div><span class="sec-title">education.md</span></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-deg">Master of Cyber Security</div>
+        <div class="edu-uni">RMIT University &middot; Melbourne</div>
+        <div class="edu-yr">2024 – Present</div>
+        <div class="edu-note">Penetration Testing &middot; Cryptography &middot; Distributed Systems &middot; ISO 27001 &middot; COBIT 2019 &middot; GDPR</div>
+      </div>
+      <div class="edu-card amber">
+        <div class="edu-deg">B.Tech — Computer Science</div>
+        <div class="edu-uni">JNTU University &middot; India</div>
+        <div class="edu-yr">2018 – 2022</div>
+        <div class="edu-note">First-Class Division &middot; Secure software engineering &middot; Vulnerability assessment &middot; Mobile development</div>
+      </div>
+    </div>
+    <div class="cert-list" style="margin-top:1px;">
+      <div class="cert-item">
+        <div><div class="cert-name">Microsoft SC-200 — Security Operations Analyst</div><div class="cert-sub">Sentinel &middot; Defender XDR &middot; KQL &middot; Threat Hunting &middot; Alert Triage</div></div>
+        <span class="cert-ok">&#10003; completed</span>
+      </div>
+      <div class="cert-item">
+        <div><div class="cert-name">CompTIA Security+</div><div class="cert-sub">Threats &middot; Identity Management &middot; Cryptography &middot; Risk Management</div></div>
+        <span class="cert-ok">&#10003; completed</span>
+      </div>
+      <div class="cert-item">
+        <div><div class="cert-name">TryHackMe — SOC Level 1</div><div class="cert-sub">SIEM Analysis &middot; Network Forensics &middot; Phishing &middot; Endpoint Security</div></div>
+        <span class="cert-ok">&#10003; completed</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap" id="contact">
+    <div class="section-head"><span class="sec-num">04</span><div class="sec-line"></div><span class="sec-title">contact.sh</span></div>
+    <div class="contact-block">
+      <div class="contact-inner">
+        <div class="contact-txt">
+          <h3>Let's build something.</h3>
+          <p>Open to graduate roles &middot; Melbourne &amp; remote &middot; Student visa (48hrs/fortnight)</p>
+        </div>
+        <div class="contact-links">
+          <a class="clink" href="mailto:kothagattukarthik24@gmail.com">&#9993; email</a>
+          <a class="clink" href="https://linkedin.com/in/karthik-kothagattu-013136205" target="_blank">in linkedin</a>
+          <a class="clink" href="tel:+61432148822">&#9742; call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>karthik@portfolio:~$ <span>exit 0</span> &nbsp;&middot;&nbsp; Melbourne 2026</footer>
+
+</div>
+</body>
+</html>
